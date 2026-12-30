@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: Reconstructing numerical semigroups from unoriented gap graphs
+  description: An unoriented gap graph determines its numerical semigroup. Its vertices are the
+    missing natural numbers. Two distinct gaps are joined when their absolute difference belongs
+    to the semigroup. Any graph isomorphism forces the two semigroups to be equal.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 20M14
+sources:
+- title: Reconstructing numerical semigroups from unoriented gap graphs
+  authors:
+  - Daniel Cahill
+  id: https://aixiv.online/abs/2612.11771v2
+  location: https://aixiv.online/abs/2612.11771v2
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Gap Graphs of Numerical Semigroups
+  id: https://numerical-semigroups.github.io/2026/08/29/gap-graphs/
+  type: web discussion
+  relationship: background
+  note: Question of 29 August 2026. Either signed difference is equivalent to the absolute-difference
+    test on distinct gaps.
+related_formalizations:
+- id: https://aixiv.online/src/2612.11771v2
+  relationship: adapts
+  note: Port of the Lean 4.19.0 proof through Gap.original and Gap.no_counterexample. Later algorithmic
+    sections are omitted. Finset sorting, counting and induction steps use the updated Mathlib API.
+status:
+  scope: The quantified sets contain zero, are closed under addition and have finite complement.
+    The vertex bijection preserves and reflects adjacency. No order preservation is assumed. The
+    result includes genus zero. The comparison covers uniqueness. The supplementary reconstruction
+    algorithms, query bounds and recognition problems are outside its scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2 Astra Ultra
+    - OpenAI Codex (earlier model unspecified)
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Lean tactics
+      and kernel reduction, Lake builds, axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: OpenAI GPT-6.2 Astra Ultra developed the original argument and draft. OpenAI Codex contributed
+    to the orientation method, produced the Lean development, and assisted with the revised text
+    and checks. OpenAI Codex (GPT-6) ported the proof to Lean 4.37.1, prepared the standalone statement
+    and ran local checks. Daniel Cahill directed the research. No independent human peer review
+    or priority determination is claimed.
+fidelity:
+  divergences: The quantified sets contain zero, are closed under addition and have finite complement.
+    The vertex bijection preserves and reflects adjacency. No order preservation is assumed. The
+    result includes genus zero. The comparison covers uniqueness. The supplementary reconstruction
+    algorithms, query bounds and recognition problems are outside its scope.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Gap
+  statements:
+  - source: Uniqueness for isomorphic unoriented gap graphs
+    lean: Gap.original
+    module: Solution
+    status: proved
+    note: The quantified sets contain zero, are closed under addition and have finite complement.
+      The vertex bijection preserves and reflects adjacency. No order preservation is assumed. The
+      result includes genus zero. The comparison covers uniqueness. The supplementary reconstruction
+      algorithms, query bounds and recognition problems are outside its scope.
+acknowledgements: Lean contributors, Mathlib contributors, Comparator and Nanoda developers. Source
+  authors and AI assistance are listed above.
